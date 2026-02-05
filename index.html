@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pop-Up Bouquet 🌸</title>
+<style>
+body {
+  background: #fff4f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  color: #d6336c;
+  margin-bottom: 30px;
+}
+
+/* Bouquet container (flowers fan out) */
+.bouquet {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: -20px;
+  transform-origin: bottom center;
+}
+
+/* Individual flowers */
+.flower {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  opacity: 0;
+  transform: scale(0);
+  animation: bloom 0.8s forwards;
+}
+
+/* Stagger bloom animation */
+.flower:nth-child(1) { animation-delay: 0.2s; }
+.flower:nth-child(2) { animation-delay: 0.4s; }
+.flower:nth-child(3) { animation-delay: 0.6s; }
+.flower:nth-child(4) { animation-delay: 0.8s; }
+.flower:nth-child(5) { animation-delay: 1s; }
+
+/* Bloom pop */
+@keyframes bloom {
+  0% { transform: scale(0) translateY(50px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Gentle sway animation on hover */
+.flower:hover {
+  animation: sway 2s infinite alternate;
+}
+
+@keyframes sway {
+  0% { transform: rotate(-3deg); }
+  100% { transform: rotate(3deg); }
+}
+
+/* Petals */
+.petal {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+/* Rose petals */
+.rose .petal:nth-child(1) { background: #ff6f91; top: 0; left: 20px; }
+.rose .petal:nth-child(2) { background: #ff6f91; top: 20px; left: 0; }
+.rose .petal:nth-child(3) { background: #ff6f91; top: 20px; right: 0; }
+.rose .petal:nth-child(4) { background: #ff6f91; bottom: 0; left: 20px; }
+
+/* Lily petals */
+.lily .petal:nth-child(1) { background: #fff0f5; top: -5px; left: 20px; }
+.lily .petal:nth-child(2) { background: #fff0f5; top: 20px; left: -5px; }
+.lily .petal:nth-child(3) { background: #fff0f5; top: 20px; right: -5px; }
+.lily .petal:nth-child(4) { background: #fff0f5; bottom: -5px; left: 20px; }
+
+/* Centers */
+.center {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  background: gold;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Stems */
+.stem {
+  width: 6px;
+  height: 90px;
+  background: #4caf50;
+  margin: 0 auto;
+  border-radius: 3px;
+  position: relative;
+  z-index: -1;
+}
+
+/* Ribbon tying the bouquet */
+.ribbon {
+  width: 40px;
+  height: 20px;
+  background: #d6336c;
+  margin-top: -10px;
+  border-radius: 5px;
+  position: relative;
+  z-index: -2;
+  transform: rotate(10deg);
+}
+
+/* Note fade-in after bouquet blooms */
+.note {
+  max-width: 400px;
+  font-size: 18px;
+  color: #555;
+  line-height: 1.5;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+  animation-delay: 2.2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.signature {
+  margin-top: 15px;
+  font-style: italic;
+  color: #888;
+}
+</style>
+</head>
+<body>
+
+<h1>Pop-Up Bouquet for You 💖</h1>
+
+<div class="bouquet">
+  <!-- Roses -->
+  <div class="flower rose"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div><div class="stem"></div></div>
+  <div class="flower rose"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div><div class="stem"></div></div>
+
+  <!-- Lilies -->
+  <div class="flower lily"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div><div class="stem"></div></div>
+  <div class="flower lily"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div><div class="stem"></div></div>
+
+  <!-- Rose at top -->
+  <div class="flower rose"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div><div class="stem"></div></div>
+</div>
+
+<!-- Ribbon tying stems -->
+<div class="ribbon"></div>
+
+<!-- Your personal message -->
+<div class="note">
+I hope this effort brings that cute little smile of yours,<br>
+and I'm forever so proud of the man you are.<br>
+Thank you for being you, I love you most ❤️
+</div>
+
+<div class="signature">
+— forever yours
+</div>
+
+</body>
+</html>
